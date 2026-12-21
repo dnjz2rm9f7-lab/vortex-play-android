@@ -17,12 +17,7 @@ jobs:
           set -e
           unzip -o vortex-play-capacitor.zip
           rm -f vortex-play-capacitor.zip
-          if [ ! -f www/index.html ]; then
-            src=$(find . -path ./.git -prune -o -type f -name index.html -path '*www/index.html' -print | head -n 1)
-            echo "Found nested index.html: $src"
-            mkdir -p www
-            cp "$src" www/index.html
-          fi
+          cp -f vortex-play-capacitor/www/index.html www/index.html
           git checkout -- .github/workflows/android-build.yml || true
           ls -l www/index.html
           echo "04d1ce36e616d7fb1f14ca23271024ba  www/index.html" | md5sum -c -
