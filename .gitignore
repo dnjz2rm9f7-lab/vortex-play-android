@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+# NOTE: package-lock.json is intentionally NOT ignored — GitHub Actions
+# uses `npm ci`, which needs the lock file. Commit it after the first
+# `npm install` on a PC.
+
+# Capacitor / Android build outputs
+android/app/build/
+android/build/
+android/.gradle/
+android/app/release/
+android/*.iml
+android/local.properties
+
+# Signing keys — NEVER commit these
+*.keystore
+*.jks
+*.p12
+
+# Misc
+.DS_Store
+*.log

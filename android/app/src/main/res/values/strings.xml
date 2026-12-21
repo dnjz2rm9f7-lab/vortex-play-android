@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vortex Play</string>
+    <string name="title_activity_main">Vortex Play</string>
+    <string name="package_name">com.vortexplay.app</string>
+    <string name="custom_url_scheme">com.vortexplay.app</string>
+</resources>
