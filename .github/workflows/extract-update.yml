@@ -1,0 +1,37 @@
+name: Extract updated index.html
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List archive contents
+        run: |
+          unzip -l vortex-play-capacitor.zip
+          ls -la
+      - name: Extract updated index.html and commit
+        run: |
+          set -e
+          unzip -o vortex-play-capacitor.zip
+          rm -f vortex-play-capacitor.zip
+          if [ ! -f www/index.html ]; then
+            src=$(find . -path ./.git -prune -o -type f -name index.html -path '*www/index.html' -print | head -n 1)
+            echo "Found nested index.html: $src"
+            mkdir -p www
+            cp "$src" www/index.html
+          fi
+          git checkout -- .github/workflows/android-build.yml || true
+          ls -l www/index.html
+          echo "04d1ce36e616d7fb1f14ca23271024ba  www/index.html" | md5sum -c -
+          grep -c "Show all" www/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add www/index.html vortex-play-capacitor.zip
+          git rm --cached .github/workflows/extract-update.yml
+          rm -f .github/workflows/extract-update.yml
+          git status --short
+          git commit -m "Update www/index.html with performance fix"
+          git push
